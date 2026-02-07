@@ -1,0 +1,40 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: ecostream-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ecostream
+      POSTGRES_USER: ecostream
+      POSTGRES_PASSWORD: ecostream
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecostream -d ecostream"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis (for Week 2 - session state caching)
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: ecostream-redis
+  #   ports:
+  #     - "6379:6379"
+
+  # Kafka (for Week 3 - event backbone)
+  # zookeeper:
+  #   image: confluentinc/cp-zookeeper:7.5.0
+  #   ...
+  # kafka:
+  #   image: confluentinc/cp-kafka:7.5.0
+  #   ...
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    name: ecostream-network
